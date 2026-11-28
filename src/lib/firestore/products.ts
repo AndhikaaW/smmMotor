@@ -50,7 +50,7 @@ function normalizeProduct(id: string, data: RawDoc): Product {
 }
 export async function listProducts(): Promise<Product[]> {
   const snap = await getDocs(
-    query(collection(db, "products"), orderBy("name"), limit(200)),
+    query(collection(db, "products"), orderBy("name")),
   );
   return snap.docs.map((d) => normalizeProduct(d.id, d.data() as RawDoc));
 }
